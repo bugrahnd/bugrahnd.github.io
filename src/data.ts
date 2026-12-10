@@ -58,10 +58,12 @@ export const PROJECTS: Project[] = [
     tagline: {tr: 'Kur. Ayarla. Yarış.', en: 'Build. Tune. Race.'},
     body: [
       {
-        tr: 'Kendi karting merkezini işlettiğin bir simülasyon. Geliştirme sürüyor; görseller ve ayrıntılar yakında burada olacak.',
-        en: 'A simulation where you run your own karting center. Development is ongoing; visuals and details are coming here soon.',
+        tr: 'Kendi karting merkezini işlettiğin bir simülasyon. Geliştirme sürüyor; ayrıntılar yakında burada olacak.',
+        en: 'A simulation where you run your own karting center. Development is ongoing; more details are coming here soon.',
       },
     ],
+    cover: '/assets/images/karting/header.jpg',
+    coverFit: 'banner',
     gallery: [],
     tech: ['Unity', 'C#', 'Simulation'],
     role: [{tr: 'Oyun geliştirici', en: 'Game developer'}],
