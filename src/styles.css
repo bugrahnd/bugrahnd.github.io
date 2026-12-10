@@ -211,7 +211,7 @@ footer { padding-block: 22px 36px; color: var(--muted); font-size: .82rem; }
 /* ── Responsive ───────────────────────────── */
 @media (max-width: 1099px) {
   .hero { display: block; min-height: 0; padding-top: 88px; }
-  .hero-media { position: relative; inset: auto; z-index: 0; width: auto; margin-inline: var(--edge); border-radius: var(--radius); aspect-ratio: 16 / 9; max-height: 56vh; }
+  .hero-media { position: relative; inset: auto; z-index: 0; width: calc(100% - 2 * var(--edge)); margin-inline: var(--edge); border-radius: var(--radius); aspect-ratio: 16 / 9; max-height: 56vh; }
   .slide img { object-position: 50% 50%; }
   .hero::after { display: none; }
   .hero-copy { padding-block: 28px 0; }
