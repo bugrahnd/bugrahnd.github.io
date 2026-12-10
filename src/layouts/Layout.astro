@@ -12,8 +12,10 @@ interface Props {
   description: string;
   /** Path without the language prefix, e.g. "" or "work/tileup". */
   route?: string;
+  /** The home page runs edge to edge at the top. */
+  home?: boolean;
 }
-const {lang, title, description, route = ''} = Astro.props;
+const {lang, title, description, route = '', home: isHome = false} = Astro.props;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const other: Lang = lang === 'en' ? 'tr' : 'en';
 
@@ -54,7 +56,7 @@ const home = path(lang);
     <link rel="preload" href={latinExt} as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body>
+  <body class={isHome ? 'home' : undefined}>
     <a class="skip" href="#main">{UI.skip[lang]}</a>
     <header class="top">
       <div class="wrap">

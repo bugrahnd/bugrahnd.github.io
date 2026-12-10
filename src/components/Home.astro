@@ -6,7 +6,7 @@ import ProjectCard from './ProjectCard.astro';
 import {path, UI, type Lang} from '../i18n';
 import {EXPERIENCE, PROJECTS} from '../data';
 import {image} from '../media';
-import {FEATURED, SHOWCASE, SOCIAL} from '../site';
+import {FEATURED, FEATURE_MS, SHOWCASE, SOCIAL} from '../site';
 
 interface Props {
   lang: Lang;
@@ -14,9 +14,8 @@ interface Props {
 const {lang} = Astro.props;
 const t = (k: keyof typeof UI) => UI[k][lang];
 
-const featured = PROJECTS.find(p => p.id === FEATURED.id)!;
+const slides = FEATURED.map(f => ({...f, project: PROJECTS.find(p => p.id === f.id)!, still: image(f.image)!}));
 const showcase = SHOWCASE.map(id => PROJECTS.find(p => p.id === id)!).filter(Boolean);
-const hero = image(FEATURED.image)!;
 const portrait = image('/assets/images/pp.jpeg')!;
 
 const socials = [
@@ -31,23 +30,31 @@ const socials = [
 ];
 ---
 
-<Layout lang={lang} title={t('metaTitle')} description={t('metaDescription')}>
-  <!-- Hero -->
-  <div class="hero">
+<Layout lang={lang} title={t('metaTitle')} description={t('metaDescription')} home>
+  <!-- Hero: the featured projects take turns; the first still is the LCP image -->
+  <div class="hero" data-hero data-ms={FEATURE_MS}>
     <div class="hero-media">
-      <Picture
-        src={hero}
-        alt={`${featured.title} — ${t('screenshot')}`}
-        formats={['avif']}
-        fallbackFormat="webp"
-        widths={[640, 960, 1280, 1600, 1920]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        quality={60}
-      />
+      {
+        slides.map((s, i) => (
+          <div class:list={['slide', {on: i === 0}]} data-slide>
+            <Picture
+              src={s.still}
+              alt={`${s.project.title} — ${t('screenshot')}`}
+              formats={['avif']}
+              fallbackFormat="webp"
+              widths={[640, 960, 1280, 1600, 1920]}
+              sizes="100vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              quality={60}
+              style={s.focus ? `object-position:${s.focus}` : undefined}
+            />
+            {s.clips && <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-clips={s.clips.join(',')} />}
+          </div>
+        ))
+      }
     </div>
-    <div class="wrap hero-copy">
+    <div class="hero-copy">
       <h1><span>{t('heroLine1')}</span> <span>{t('heroLine2')}</span> <span>{t('heroLine3')}</span></h1>
       <p class="roles">{t('heroRoles')}</p>
       <p class="place">
@@ -55,10 +62,29 @@ const socials = [
         {t('heroPlace')}
       </p>
       <div class="feature">
-        <p class="kicker">{t('featured')}</p>
-        <h2>{featured.title}</h2>
-        <p>{featured.tagline[lang]}</p>
-        <a class="link" href={path(lang, `work/${featured.id}/`)}>{t('explore')} <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="panels">
+          {
+            slides.map((s, i) => (
+              <div class:list={['panel', {on: i === 0}]} data-panel>
+                <p class="kicker">{t('featured')} / {String(i + 1).padStart(2, '0')}</p>
+                <h2>{s.project.title}</h2>
+                <p>{s.project.tagline[lang]}</p>
+                <a class="link" href={path(lang, `work/${s.project.id}/`)}>{t('explore')} <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            ))
+          }
+        </div>
+        <div class="switch" role="group" aria-label={t('featuredNav')}>
+          {
+            slides.map((s, i) => (
+              <button type="button" data-go aria-current={i === 0 ? 'true' : 'false'}>
+                <span class="bar-line"><i /></span>
+                {s.project.title}
+              </button>
+            ))
+          }
+          <button type="button" class="pause" data-pause data-pause-label={t('pause')} data-resume-label={t('resume')} aria-label={t('pause')}>❚❚</button>
+        </div>
       </div>
     </div>
   </div>
@@ -178,6 +204,89 @@ const socials = [
   </script>
 
   <script>
+    const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const panels = [...hero.querySelectorAll<HTMLElement>('[data-panel]')];
+    const tabs = [...hero.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const pauseButton = hero.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as {connection?: {saveData?: boolean}}).connection?.saveData === true;
+    const duration = Number(hero.dataset.ms);
+
+    let active = 0;
+    let paused = still;
+    let onScreen = true;
+    let loaded = false;
+    let timer = 0;
+    hero.style.setProperty('--ms', `${duration}ms`);
+
+    function videoOf(slide: HTMLElement) {
+      return slide.querySelector('video');
+    }
+    function playVideo() {
+      const video = videoOf(slides[active]);
+      // Video waits until the page has loaded, so it never delays the first paint.
+      if (!video || !loaded || still || saveData || paused || !onScreen) return;
+      const clips = video.dataset.clips!.split(',');
+      if (!video.src) {
+        let n = 0;
+        video.addEventListener('playing', () => video.classList.add('ready'));
+        video.addEventListener('ended', () => {
+          n = (n + 1) % clips.length;
+          video.src = clips[n];
+          void video.play().catch(() => {});
+        });
+        video.src = clips[0];
+      }
+      void video.play().catch(() => {});
+    }
+    function sync() {
+      const running = !paused && onScreen && !document.hidden;
+      hero.classList.toggle('running', running);
+      clearTimeout(timer);
+      slides.forEach((s, i) => (i === active && running) || videoOf(s)?.pause());
+      if (running) {
+        playVideo();
+        timer = window.setTimeout(() => show((active + 1) % slides.length), duration);
+      }
+    }
+    function show(index: number) {
+      active = index;
+      slides.forEach((s, i) => s.classList.toggle('on', i === index));
+      panels.forEach((p, i) => p.classList.toggle('on', i === index));
+      hero.classList.remove('running');
+      void hero.offsetWidth; // restart the progress bar
+      tabs.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
+      sync();
+    }
+    function setPaused(value: boolean) {
+      paused = value;
+      pauseButton.textContent = value ? '▶' : '❚❚';
+      pauseButton.setAttribute('aria-label', (value ? pauseButton.dataset.resumeLabel : pauseButton.dataset.pauseLabel)!);
+      sync();
+    }
+    tabs.forEach((b, i) => (b.onclick = () => show(i)));
+    pauseButton.onclick = () => setPaused(!paused);
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      sync();
+    }, {threshold: 0.2}).observe(hero);
+    // On phones the video waits for the first touch or scroll (or a few quiet seconds).
+    const ready = () => {
+      const start = () => {
+        if (loaded) return;
+        loaded = true;
+        playVideo();
+      };
+      if (!matchMedia('(max-width: 700px)').matches) return start();
+      for (const type of ['pointerdown', 'touchstart', 'scroll']) window.addEventListener(type, start, {once: true, passive: true});
+      window.setTimeout(start, 6000);
+    };
+    if (document.readyState === 'complete') ready();
+    else window.addEventListener('load', ready, {once: true});
+    setPaused(paused);
+
     const track = document.querySelector<HTMLElement>('[data-track]')!;
     const prev = document.querySelector<HTMLButtonElement>('[data-prev]')!;
     const next = document.querySelector<HTMLButtonElement>('[data-next]')!;
