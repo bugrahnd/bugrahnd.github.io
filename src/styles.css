@@ -40,6 +40,9 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .top nav .talk { font-weight: 700; margin-left: 12px; padding-left: 20px; border-left: 1px solid rgb(0 0 0 / .18); }
 .top nav .lang { font-weight: 600; color: var(--muted); }
 
+.brand img { display: block; width: auto; height: 17px; }
+.about .apps { display: flex; flex-wrap: wrap; gap: 22px; }
+
 /* ── Hero ─────────────────────────────────── */
 .home .top .wrap { width: 100%; max-width: none; padding-inline: var(--edge); }
 .hero { position: relative; min-height: min(100svh, 940px); display: flex; align-items: flex-end; isolation: isolate; }

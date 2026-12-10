@@ -49,8 +49,12 @@ export const UI = {
     tr: 'Şu an iki kişilik bir ekip olan fourKland’deyim. Unity ve C# ile çalışıyor, yeni teknolojiler öğrenmeyi ve iddialı projelerde yer almayı seviyorum.',
     en: "I'm currently at fourKland, a two-person team. I work with Unity and C#, and I enjoy ambitious projects and learning new technologies.",
   },
+  about3: {
+    tr: 'Oyunun yanında Flutter ile mobil uygulamalar geliştiriyorum: afette çevrimdışı haberleşme sağlayan Meshly ve yapay zekâ destekli dil öğrenme uygulaması Lupiego. İstatistik ve Bilgisayar Bilimleri mezunu olarak makine öğrenmesi, veri analizi ve yapay zekâ entegrasyonu üzerine de çalışıyorum.',
+    en: 'Alongside games I build mobile apps with Flutter: Meshly, offline messaging for disaster zones, and Lupiego, an AI-assisted language learning app. With a degree in Statistics and Computer Science, I also work on machine learning, data analysis and AI integration.',
+  },
   skills: {tr: 'Yetenekler', en: 'Skills'},
-  skillList: {tr: 'Unity · C# · Oynanış Programlama · Oyun Tasarımı · Prototipleme', en: 'Unity · C# · Gameplay Programming · Game Design · Prototyping'},
+  skillList: {tr: 'Unity · C# · Oynanış Programlama · Oyun Tasarımı · Prototipleme · Flutter · Python · Makine Öğrenmesi', en: 'Unity · C# · Gameplay Programming · Game Design · Prototyping · Flutter · Python · Machine Learning'},
   portraitAlt: {tr: 'Buğrahan Deveci', en: 'Buğrahan Deveci'},
   experience: {tr: 'Deneyim ve belgeler', en: 'Experience & documents'},
   ctaTitle: {tr: 'Aklında bir proje mi var?', en: 'Have a project in mind?'},
