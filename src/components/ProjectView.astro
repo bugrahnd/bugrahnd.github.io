@@ -1,0 +1,118 @@
+---
+import {Picture} from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from './ProjectCard.astro';
+import {path, UI, type Lang} from '../i18n';
+import {PROJECTS, type Project} from '../data';
+import {image} from '../media';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+const {lang, project} = Astro.props;
+const t = (k: keyof typeof UI) => UI[k][lang];
+
+const cover = image(project.cover);
+const banner = project.coverFit === 'banner';
+const media = project.gallery.filter(m => m.type === 'video' || (image(m.src) && image(m.src) !== cover));
+const index = PROJECTS.findIndex(p => p.id === project.id);
+const next = PROJECTS[(index + 1) % PROJECTS.length];
+const fit = project.coverFit === 'contain' ? 'contain' : undefined;
+---
+
+<Layout lang={lang} title={`${project.title} — Buğrahan Deveci`} description={project.summary[lang]} route={`work/${project.id}/`}>
+  <article class="wrap page">
+    <a class="top-line" href={`${path(lang)}#work`}>← {t('back')}</a>
+    <h1>{project.title}</h1>
+    <p class="tagline">{project.tagline[lang]}</p>
+    {
+      (project.playUrl || project.links.length > 0) && (
+        <div class="buttons">
+          {project.playUrl && <a class="button" href={project.playUrl}>{t('play')} ▶</a>}
+          {project.links.map((l, i) => (
+            <a class:list={['button', {ghost: project.playUrl || i > 0}]} href={l.url} target="_blank" rel="noopener">
+              {l.label[lang]} <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      cover && (
+        <figure class:list={['cover', {banner}]}>
+          <Picture
+            src={cover}
+            alt={`${project.title} — ${t('screenshot')}`}
+            formats={['avif']}
+        fallbackFormat="webp"
+            widths={[640, 960, 1280, 1600]}
+            sizes="(max-width: 1280px) 100vw, 1170px"
+            loading="eager"
+            fetchpriority="high"
+            quality={65}
+            class={fit}
+          />
+        </figure>
+      )
+    }
+
+    <section class="columns">
+      <div>
+        <h2>{t('overview')}</h2>
+        {project.body.map(b => <p>{b[lang]}</p>)}
+      </div>
+      <dl class="facts">
+        <div><dt>{t('studio')}</dt><dd>{project.studio[lang]}</dd></div>
+        <div><dt>{t('year')}</dt><dd>{project.year}</dd></div>
+        <div><dt>{t('role')}</dt><dd>{project.role.map(r => r[lang]).join(' · ')}</dd></div>
+        <div><dt>{t('tech')}</dt><dd>{project.tech.join(' · ')}</dd></div>
+      </dl>
+    </section>
+
+    {
+      media.length > 0 && (
+        <section style="padding-top:0">
+          <h2>{t('media')}</h2>
+          <div class="gallery">
+            {media.map((m, i) => (
+              <figure class="reveal">
+                {m.type === 'video' ? (
+                  <video
+                    src={m.src}
+                    controls
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster="/assets/images/betshop/header.jpg"
+                    aria-label={`${project.title} — ${t('gameplay')} ${i + 1}`}
+                  />
+                ) : (
+                  <Picture
+                    src={image(m.src)!}
+                    alt={`${project.title} — ${t('screenshot')} ${i + 1}`}
+                    formats={['avif']}
+        fallbackFormat="webp"
+                    widths={[360, 640, 960]}
+                    sizes="(max-width: 640px) 100vw, 580px"
+                    loading="lazy"
+                    class={fit}
+                  />
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section>
+      <h2>{t('nextProject')}</h2>
+      <div style="max-width:420px;margin-top:20px">
+        <ProjectCard project={next} lang={lang} />
+      </div>
+    </section>
+  </article>
+</Layout>

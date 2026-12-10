@@ -1,0 +1,10 @@
+---
+import ProjectView from '../../components/ProjectView.astro';
+import {PROJECTS} from '../../data';
+
+export function getStaticPaths() {
+  return PROJECTS.map(project => ({params: {id: project.id}, props: {project}}));
+}
+---
+
+<ProjectView lang="en" project={Astro.props.project} />

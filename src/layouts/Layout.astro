@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import latin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import latinExt from '@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url';
+import '../styles.css';
+import {path, UI, type Lang} from '../i18n';
+import {CONTACT} from '../data';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path without the language prefix, e.g. "" or "work/tileup". */
+  route?: string;
+}
+const {lang, title, description, route = ''} = Astro.props;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const other: Lang = lang === 'en' ? 'tr' : 'en';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Buğrahan Deveci',
+  jobTitle: 'Game Developer',
+  url: abs('/'),
+  worksFor: {'@type': 'Organization', name: 'fourKland'},
+  alumniOf: 'Karadeniz Technical University',
+  sameAs: CONTACT.links.map(l => l.url),
+};
+const home = path(lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(path(lang, route))} />
+    <link rel="alternate" hreflang="en" href={abs(path('en', route))} />
+    <link rel="alternate" hreflang="tr" href={abs(path('tr', route))} />
+    <link rel="alternate" hreflang="x-default" href={abs(path('en', route))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Buğrahan Deveci" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path(lang, route))} />
+    <meta property="og:image" content={abs('/assets/images/og-cover.png?v=3')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f6f5f3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={latinExt} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{UI.skip[lang]}</a>
+    <header class="top">
+      <div class="wrap">
+        <div class="bar">
+          <a class="brand" href={home}>BUĞRAHAN DEVECİ</a>
+          <nav aria-label={UI.mainNav[lang]}>
+            <a href={`${home}#work`}>{UI.work[lang]}</a>
+            <a href={`${home}#about`}>{UI.about[lang]}</a>
+            <a href={`${home}#contact`}>{UI.contact[lang]}</a>
+            <a class="lang" href={path(other, route)} hreflang={other} lang={other}>{UI.otherLang[lang]}</a>
+            <a class="talk" href={`mailto:${CONTACT.email}`}>{UI.talk[lang]}&nbsp;<span class="arrow" aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">© {new Date().getFullYear()} Buğrahan Deveci · bugrahnd.com.tr</div>
+    </footer>
+  </body>
+</html>

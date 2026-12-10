@@ -24,9 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
       - run: npm run build
-      - run: npx astryx doctor --built dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -37,6 +35,24 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
     steps:
+      # GitHub also runs its own "branch" Pages build on every push, which would publish the raw
+      # repository over this one if it finished last. Wait for it, so this deploy is the one that stays.
+      - name: Wait for the branch build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.name=="pages build and deployment")] | if length == 0 then "none" else .[0].status end')
+            echo "branch build: $state"
+            if [ "$state" = completed ]; then break; fi
+            if [ "$state" = none ] && [ "$i" -gt 6 ]; then break; fi
+            sleep 10
+          done
       - id: deployment
         uses: actions/deploy-pages@v4

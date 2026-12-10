@@ -29,7 +29,7 @@ export interface Project {
   body: L[];
   cover?: string;
   /** How the cover sits in its box. Logos and phone mockups read better contained. */
-  coverFit?: 'cover' | 'contain';
+  coverFit?: 'cover' | 'contain' | 'banner';
   gallery: Media[];
   tech: string[];
   role: L[];
@@ -44,6 +44,29 @@ const img = (path: string): Media => ({src: `/assets/images/${path}`});
 const vid = (path: string): Media => ({src: `/assets/images/${path}`, type: 'video'});
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'karting-center-simulator',
+    title: 'Karting Center Simulator',
+    category: 'game',
+    year: '2026',
+    studio: {tr: 'Geliştirme aşamasında', en: 'In development'},
+    status: {tr: 'Geliştiriliyor', en: 'In development'},
+    summary: {
+      tr: 'Kendi karting merkezini kur, araçlarını ayarla ve yarış.',
+      en: 'Build, tune and race in your own karting center.',
+    },
+    tagline: {tr: 'Kur. Ayarla. Yarış.', en: 'Build. Tune. Race.'},
+    body: [
+      {
+        tr: 'Kendi karting merkezini işlettiğin bir simülasyon. Geliştirme sürüyor; görseller ve ayrıntılar yakında burada olacak.',
+        en: 'A simulation where you run your own karting center. Development is ongoing; visuals and details are coming here soon.',
+      },
+    ],
+    gallery: [],
+    tech: ['Unity', 'C#', 'Simulation'],
+    role: [{tr: 'Oyun geliştirici', en: 'Game developer'}],
+    links: [],
+  },
   {
     id: 'bet-shop-simulator',
     title: 'Bet Shop Simulator',
@@ -70,7 +93,8 @@ export const PROJECTS: Project[] = [
         en: 'Earnings go back into cleaning, decorating and expanding the shop, and every match day brings a bigger, louder crowd.',
       },
     ],
-    cover: '/assets/images/betshop/capsule.jpg',
+    cover: '/assets/images/betshop/header.jpg',
+    coverFit: 'banner',
     gallery: [
       img('betshop/capsule.jpg'),
       img('betshop/ss1.jpg'),
@@ -93,20 +117,22 @@ export const PROJECTS: Project[] = [
     title: 'Tidy Paws',
     category: 'game',
     year: '2026',
-    studio: {tr: 'Geliştirme aşamasında', en: 'In development'},
-    status: {tr: 'Bitmek üzere', en: 'Almost done'},
+    studio: {tr: 'fourKland', en: 'fourKland'},
+    status: {tr: 'Yayınlandı', en: 'Released'},
     isCurrent: true,
     summary: {
-      tr: 'Şu an üzerinde çalıştığım ve bitmek üzere olan yeni oyunum. Görseller ve detaylar çok yakında.',
-      en: 'The game I am working on right now, and it is nearly finished. Visuals and details are coming soon.',
+      tr: 'fourKland bünyesinde tek geliştirici olarak Unity ile yapıp yayınladığım oyun.',
+      en: 'A game I built in Unity and released as its sole developer at fourKland.',
     },
-    tagline: {tr: 'Çok yakında.', en: 'Coming soon.'},
+    tagline: {tr: 'Baştan sona tek geliştirici.', en: 'Solo, start to finish.'},
     body: [
       {
-        tr: 'Tidy Paws şu an geliştirme aşamasında ve son düzlükte. Oynanış görüntüleri, ekran görüntüleri ve detaylı açıklama yayına yakın burada olacak.',
-        en: 'Tidy Paws is in development and in the final stretch. Gameplay footage, screenshots and a full write-up will land here close to release.',
+        tr: 'Tidy Paws’ın geliştirmesini baştan sona tek başıma üstlendim ve oyunu yayınladım. Ekran görüntüleri ve ayrıntılı anlatım yakında eklenecek.',
+        en: 'I handled the development of Tidy Paws on my own from start to finish and released it. Screenshots and a full write-up are coming soon.',
       },
     ],
+    cover: '/assets/images/tidypaws/header.png',
+    coverFit: 'banner',
     gallery: [],
     tech: ['Unity', 'C#'],
     role: [{tr: 'Oyun geliştirici', en: 'Game developer'}],
@@ -491,15 +517,15 @@ export interface Experience {
 
 export const EXPERIENCE: Experience[] = [
   {
-    period: {tr: '2026 – Günümüz', en: '2026 – Present'},
+    period: {tr: 'Ağu 2026 – Günümüz', en: 'Aug 2026 – Present'},
     title: {tr: 'Oyun Geliştirici', en: 'Game Developer'},
     org: 'fourKland',
     isCurrent: true,
     text: {
-      tr: "Steam'de yayınlanan Bet Shop Simulator üzerinde çalıştım; stüdyoda oyun geliştirmeye devam ediyorum.",
-      en: 'Worked on Bet Shop Simulator, released on Steam, and keep building games with the studio.',
+      tr: "İki kişilik ekiple Steam'de yayınlanan Bet Shop Simulator'ı geliştirdim; Tidy Paws'ı tek başıma yapıp yayınladım.",
+      en: 'Built Bet Shop Simulator, released on Steam, in a two-person team, and developed and released Tidy Paws solo.',
     },
-    projects: ['bet-shop-simulator'],
+    projects: ['bet-shop-simulator', 'tidy-paws'],
   },
   {
     period: {tr: '2026', en: '2026'},
