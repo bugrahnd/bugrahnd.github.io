@@ -46,7 +46,7 @@ const vid = (path: string): Media => ({src: `/assets/images/${path}`, type: 'vid
 export const PROJECTS: Project[] = [
   {
     id: 'karting-center-simulator',
-    title: 'Karting Center Simulator',
+    title: 'Go-Kart Simulator Co-op',
     category: 'game',
     year: '2026',
     studio: {tr: 'Geliştirme aşamasında', en: 'In development'},
