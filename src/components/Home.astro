@@ -14,7 +14,7 @@ interface Props {
 const {lang} = Astro.props;
 const t = (k: keyof typeof UI) => UI[k][lang];
 
-const slides = FEATURED.map(f => ({...f, project: PROJECTS.find(p => p.id === f.id)!, still: image(f.image)!}));
+const slides = FEATURED.map(f => ({...f, project: PROJECTS.find(p => p.id === f.id)!, still: image(f.image)!, mark: image(f.logo)}));
 const showcase = SHOWCASE.map(id => PROJECTS.find(p => p.id === id)!).filter(Boolean);
 const portrait = image('/assets/images/pp.jpeg')!;
 
@@ -49,6 +49,13 @@ const socials = [
               quality={60}
               style={s.focus ? `object-position:${s.focus}` : undefined}
             />
+            {
+              s.mark && (
+                <span class="logo">
+                  <Picture src={s.mark} alt="" formats={['avif']} fallbackFormat="webp" widths={[360, 640, 960]} sizes="(max-width: 1099px) 60vw, 34vw" loading="lazy" quality={80} />
+                </span>
+              )
+            }
             {s.clips && <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-clips={s.clips.join(',')} />}
           </div>
         ))

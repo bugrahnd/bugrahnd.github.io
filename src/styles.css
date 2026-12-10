@@ -50,6 +50,9 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .slide img { object-position: 62% 50%; }
 .slide video { opacity: 0; transition: opacity .6s ease; }
 .slide video.ready { opacity: 1; }
+/* transparent title art over a hero image */
+.slide .logo { position: absolute; left: 36%; bottom: 13%; width: 44%; filter: drop-shadow(0 10px 22px rgb(0 0 0 / .35)); }
+.slide .logo picture, .slide .logo img { position: static; display: block; width: 100%; height: auto; object-fit: contain; }
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
@@ -212,6 +215,7 @@ footer { padding-block: 22px 36px; color: var(--muted); font-size: .82rem; }
   .hero { display: block; min-height: 0; padding-top: 88px; }
   .hero-media { position: relative; inset: auto; z-index: 0; width: calc(100% - 2 * var(--edge)); margin-inline: var(--edge); border-radius: var(--radius); aspect-ratio: 16 / 9; max-height: 56vh; }
   .slide img { object-position: 50% 50%; }
+  .slide .logo { left: 4%; bottom: 6%; width: 58%; }
   .hero::after { display: none; }
   .hero-copy { padding-block: 28px 0; }
   .hero h1 { font-size: clamp(2.2rem, 6.4vw, 3.75rem); }
