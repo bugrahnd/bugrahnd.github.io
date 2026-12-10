@@ -20,6 +20,7 @@ img, picture, video { display: block; max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 h1, h2, h3 { letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; overflow-wrap: break-word; }
+h1, h2 { font-family: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif; }
 p { text-wrap: pretty; }
 .columns > *, .about > *, .three li > div, .jobs li > * { min-width: 0; }
 h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
@@ -57,7 +58,7 @@ a:hover > .arrow { transform: translate(2px, -2px); }
     linear-gradient(0deg, var(--bg) 0, rgb(246 245 243 / 0) 90px);
 }
 .hero-copy { width: 100%; padding: 120px var(--edge) 48px; }
-.hero h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; }
 .hero h1 span { display: block; }
 .roles { margin-top: 22px; font-size: 1rem; max-width: 34rem; }
 .place { margin-top: 12px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .92rem; }

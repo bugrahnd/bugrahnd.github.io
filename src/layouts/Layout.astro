@@ -1,5 +1,8 @@
 ---
 import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import headLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import headLatinExt from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-wght-normal.woff2?url';
 import latin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import latinExt from '@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url';
 import '../styles.css';
@@ -54,6 +57,8 @@ const home = path(lang);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={latinExt} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={headLatin} as="font" type="font/woff2" crossorigin />
+    {lang === 'tr' && <link rel="preload" href={headLatinExt} as="font" type="font/woff2" crossorigin />}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class={isHome ? 'home' : undefined}>
