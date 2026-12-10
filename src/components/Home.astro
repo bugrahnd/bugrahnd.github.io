@@ -294,7 +294,64 @@ const socials = [
     let pages = 0;
     let queued = false;
 
-    const go = (left: number) => track.scrollTo({left});
+    // Paging: an eased glide, with the cards trailing in one after another.
+    const items = [...track.children] as HTMLElement[];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const GLIDE_MS = 900;
+    const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+    let frame = 0;
+    let goal: number | null = null;
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      goal = null;
+      track.style.scrollSnapType = '';
+    }
+    function go(left: number) {
+      const max = track.scrollWidth - track.clientWidth;
+      // Land exactly on a card, so scroll snapping has nothing to correct afterwards.
+      const stops = items.map(li => Math.min(max, li.offsetLeft - items[0].offsetLeft));
+      const to = stops.reduce((best, s) => (Math.abs(s - left) < Math.abs(best - left) ? s : best), 0);
+      const from = track.scrollLeft;
+      stop();
+      if (Math.abs(to - from) < 2) return;
+      if (calm.matches) {
+        track.scrollLeft = to;
+        return;
+      }
+      goal = to;
+      track.style.scrollSnapType = 'none';
+      trail(Math.sign(to - from), to);
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - start) / GLIDE_MS));
+        track.scrollLeft = from + (to - from) * ease(t);
+        if (t < 1) frame = requestAnimationFrame(step);
+        else stop();
+      };
+      frame = requestAnimationFrame(step);
+    }
+    function trail(direction: number, to: number) {
+      const base = items[0].offsetLeft;
+      const landing = items.filter(li => {
+        const x = li.offsetLeft - base - to;
+        return x > -li.offsetWidth / 2 && x < track.clientWidth - li.offsetWidth / 2;
+      });
+      if (direction < 0) landing.reverse();
+      items.forEach(li => li.getAnimations().forEach(a => a.cancel()));
+      landing.forEach((li, i) =>
+        li.animate(
+          [
+            {transform: 'none'},
+            {transform: `translateX(${direction * 46}px) scale(.94) rotate(${direction * 1.2}deg)`, offset: 0.42},
+            {transform: 'none'},
+          ],
+          {duration: GLIDE_MS + 200, delay: i * 80, easing: 'cubic-bezier(.45, 0, .2, 1)'},
+        ),
+      );
+    }
+    // A finger, wheel or mouse on the track takes over from the glide.
+    for (const type of ['pointerdown', 'wheel', 'touchstart']) track.addEventListener(type, stop, {passive: true});
 
     function update() {
       queued = false;
@@ -323,14 +380,9 @@ const socials = [
         requestAnimationFrame(update);
       }
     };
-    prev.onclick = () => go(track.scrollLeft - track.clientWidth);
-    next.onclick = () => go(track.scrollLeft + track.clientWidth);
+    prev.onclick = () => go((goal ?? track.scrollLeft) - track.clientWidth);
+    next.onclick = () => go((goal ?? track.scrollLeft) + track.clientWidth);
     new IntersectionObserver(([e]) => track.classList.toggle('is-live', e.isIntersecting)).observe(track);
-    const cards = new IntersectionObserver(
-      entries => entries.forEach(e => e.target.classList.toggle('is-off', e.intersectionRatio < 0.6)),
-      {root: track, threshold: [0, 0.6, 1]},
-    );
-    [...track.children].forEach(li => cards.observe(li));
     track.addEventListener('scroll', queue, {passive: true});
     new ResizeObserver(queue).observe(track);
   </script>

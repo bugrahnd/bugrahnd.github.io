@@ -192,8 +192,6 @@ footer { padding-block: 22px 36px; color: var(--muted); font-size: .82rem; }
   @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.025); } }
   .track.is-live .placeholder::before { animation: stripes 7s linear infinite; }
   .track.is-live .placeholder::after { animation: sweep 3.2s ease-in-out infinite; }
-  .track > li { transition: transform .45s ease; }
-  .track > li.is-off { transform: scale(.95); }
   .card:hover .media picture { transform: scale(1.04); }
   .card .media picture { transition: transform .5s ease; }
   @keyframes drift { from { transform: scale(1); } to { transform: scale(1.09) translate(-1.2%, -1%); } }
