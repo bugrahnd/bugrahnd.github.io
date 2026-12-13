@@ -43,6 +43,21 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .brand img { display: block; width: auto; height: 17px; }
 .about .apps { display: flex; flex-wrap: wrap; gap: 22px; }
 
+/* illustrated project chapters; pictures keep their own shape */
+.shot { margin: 18px 0 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.shot figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); }
+.shot .frame { display: block; }
+.chapter > p { max-width: 68ch; }
+.credit { font-size: .82rem; color: var(--muted); margin-top: 28px; }
+@media (max-width: 720px) {
+  /* wide village strips stay readable: swipe along them */
+  .shot.strip .frame, .shot.lead { overflow-x: auto; }
+  .shot.strip img { width: auto; max-width: none; height: 130px; }
+  .shot.lead img { width: auto; max-width: none; height: 130px; }
+  .shot.lead figcaption { position: sticky; left: 0; }
+}
+
 /* ── Hero ─────────────────────────────────── */
 .home .top .wrap { width: 100%; max-width: none; padding-inline: var(--edge); }
 .hero { position: relative; min-height: min(100svh, 940px); display: flex; align-items: flex-end; isolation: isolate; }

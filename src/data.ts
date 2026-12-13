@@ -16,6 +16,14 @@ export interface ProjectLink {
   url: string;
 }
 
+/** A picture shown at its own proportions (files under public/). */
+export interface Shot {
+  src: string;
+  w: number;
+  h: number;
+  caption: L;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -31,6 +39,11 @@ export interface Project {
   /** How the cover sits in its box. Logos and phone mockups read better contained. */
   coverFit?: 'cover' | 'contain' | 'banner';
   gallery: Media[];
+  /** Wide picture at the top of the page, instead of the cover. */
+  hero?: Shot;
+  /** Illustrated chapters, like a README. */
+  chapters?: {title: L; text: L; shots: Shot[]}[];
+  credit?: {text: L; url: string};
   tech: string[];
   role: L[];
   links: ProjectLink[];
@@ -139,6 +152,84 @@ export const PROJECTS: Project[] = [
     tech: ['Unity', 'C#'],
     role: [{tr: 'Oyun geliştirici', en: 'Game developer'}],
     links: [],
+  },
+  {
+    id: 'desk-hamlet',
+    title: 'Desk Hamlet',
+    category: 'app',
+    year: '2026',
+    studio: {tr: 'Kişisel proje', en: 'Solo project'},
+    status: {tr: 'Yayında', en: 'Released'},
+    summary: {tr: 'Windows görev çubuğunun üstünde yaşayan, commit attıkça ve yapay zekâ araçlarıyla çalıştıkça büyüyen minik bir piksel köy.', en: 'A tiny pixel village on your Windows taskbar that grows as you commit and work with AI coding tools.'},
+    tagline: {tr: 'Sen çalıştıkça köyün büyüsün.', en: 'Your village grows while you work.'},
+    body: [
+      {tr: 'Pixel köy simülasyonu: ormanda bir çadırla başlıyor. Her commit ve Claude Code, Codex, Cursor, Antigravity gibi araçlarla her oturum emek kazandırıyor; köylüler bu emeği evlere, sokaklara, bir çeşmeye, pazara ve sonunda gerçek saati gösteren saat kulesine dönüştürüyor.', en: 'A pixel village simulation that starts as a tent in the forest. Every commit and every session with Claude Code, Codex, Cursor, Antigravity and other tools earns effort, and the villagers turn it into houses, streets, a fountain, a market and finally a clock tower that tells the real time.'},
+      {tr: 'Sade C++ ve Win32 ile yazıldı: yaklaşık 2 MB tek bir exe, 10-20 MB RAM. Her şey bilgisayarında kalıyor.', en: 'Written in plain C++ and Win32: a single exe of about 2 MB using 10-20 MB of RAM. Everything stays on your computer.'},
+    ],
+    cover: '/assets/images/desk-hamlet/cover.png',
+    coverFit: 'banner',
+    gallery: [],
+    hero: {src: '/assets/images/desk-hamlet/growth.webp', w: 1140, h: 172, caption: {tr: 'Çadırdan kasabaya', en: 'From a tent to a town'}},
+    chapters: [
+      {
+        title: {tr: 'Dört mevsim', en: 'Four seasons'},
+        text: {tr: 'Ağaçlar, çiçekler, ışıklar ve kıyafetler takvimle birlikte değişiyor; istersen mevsimi kendin de seçebiliyorsun.', en: 'Trees, flowers, string lights and clothes follow the calendar, or you pick the season yourself.'},
+        shots: [
+          {src: '/assets/images/desk-hamlet/spring.webp', w: 1520, h: 230, caption: {tr: 'İlkbahar: pembe ağaçlar ve laleler', en: 'Spring: blossoms and tulips'}},
+          {src: '/assets/images/desk-hamlet/summer-night.webp', w: 1520, h: 230, caption: {tr: 'Yaz gecesi: ateş böcekleri ve ışıyan pencereler', en: 'Summer night: fireflies and lit windows'}},
+          {src: '/assets/images/desk-hamlet/autumn.webp', w: 1520, h: 230, caption: {tr: 'Sonbahar: balkabakları, yaprak yığınları, göçen kuşlar', en: 'Autumn: pumpkins, leaf piles and migrating birds'}},
+          {src: '/assets/images/desk-hamlet/winter.webp', w: 1520, h: 230, caption: {tr: 'Kış: kar ve süslü çam', en: 'Winter: snow and a decorated tree'}},
+        ],
+      },
+      {
+        title: {tr: 'Hava durumu', en: 'Weather'},
+        text: {tr: 'Ara sıra yağmur yağıyor ve köylüler şemsiye açıyor. Ardından gökkuşağı, kış gecelerinde kuzey ışıkları çıkabiliyor.', en: 'Now and then it rains and the villagers open umbrellas. A rainbow may follow, and winter nights can bring northern lights.'},
+        shots: [
+          {src: '/assets/images/desk-hamlet/rain.webp', w: 1520, h: 230, caption: {tr: 'Yağmur', en: 'Rain'}},
+          {src: '/assets/images/desk-hamlet/rainbow.webp', w: 1520, h: 230, caption: {tr: 'Gökkuşağı', en: 'Rainbow'}},
+          {src: '/assets/images/desk-hamlet/aurora.webp', w: 1520, h: 230, caption: {tr: 'Kuzey ışıkları', en: 'Northern lights'}},
+        ],
+      },
+      {
+        title: {tr: 'Köyün ötesi', en: 'Beyond the village'},
+        text: {tr: '30 inşaat aşamasından sonra sırayla dört bölge açılıyor: çiftlik, liman, kale ve eski şehir.', en: 'After the 30 building stages, four regions open one by one: a farm, a harbour, a castle and an old town.'},
+        shots: [
+          {src: '/assets/images/desk-hamlet/regions.webp', w: 1600, h: 1030, caption: {tr: 'Çiftlik, liman, kale ve eski şehir', en: 'Farm, harbour, castle and old town'}},
+        ],
+      },
+      {
+        title: {tr: 'Seni kimin beklediğini söylüyor', en: 'It tells you who is waiting'},
+        text: {tr: 'Claude Code veya Codex bir işi bitirince o projenin evinde yeşil bayrak, onay gerektiğinde turuncu bayrak çıkıyor. Ctrl ile eve tıklayınca proje açılıyor; gönderilmemiş işler tabelada işaretleniyor.', en: 'A green flag goes up when Claude Code or Codex finishes, an orange one when it needs approval. Ctrl + click a house to open the project; unsent work is marked on its sign.'},
+        shots: [
+          {src: '/assets/images/desk-hamlet/flags.webp', w: 1800, h: 430, caption: {tr: 'Bayraklar, tabelalardaki işaretler ve sessiz evde sarmaşık', en: 'Flags, marks on signs and ivy on a quiet house'}},
+        ],
+      },
+      {
+        title: {tr: 'Ateş başında odaklan', en: 'Focus by the fire'},
+        text: {tr: 'Kendi odaklanma ve mola süreni ayarlayıp köyün ortasındaki ateşi yakıyorsun; boştaki köylüler etrafına oturuyor.', en: 'Set your own focus and break times and light the big fire; idle villagers gather around it.'},
+        shots: [
+          {src: '/assets/images/desk-hamlet/focus.webp', w: 1200, h: 300, caption: {tr: 'Gece ateş başında', en: 'Around the fire at night'}},
+          {src: '/assets/images/desk-hamlet/focus-page.webp', w: 1200, h: 830, caption: {tr: 'Odaklanma sayfası: süre, seri ve bugünkü turlar', en: 'The Focus page: timer, streak and today’s rounds'}},
+        ],
+      },
+      {
+        title: {tr: 'Uygulama', en: 'The app'},
+        text: {tr: 'Canlı köy görünümü, sıradaki binaya ilerleme, kendi köylünü tasarlama, projeler ve yapay zekâ araçları.', en: 'A live view, progress to the next building, your own villager, projects and AI tools.'},
+        shots: [
+          {src: '/assets/images/desk-hamlet/app.webp', w: 1200, h: 930, caption: {tr: 'Uygulama penceresi', en: 'The app window'}},
+        ],
+      },
+    ],
+    credit: {
+      text: {tr: 'Piksel sanatı Liberated Pixel Cup topluluğundan uyarlanmıştır (çoğunlukla CC-BY-SA). Emeği geçenler ve lisanslar', en: 'Pixel art adapted from the Liberated Pixel Cup community (mostly CC-BY-SA). Authors and licences'},
+      url: 'https://github.com/bugrahnd/desk-hamlet/tree/main/assets/credits',
+    },
+    tech: ['C++', 'Win32', 'Pixel art', 'Git'],
+    role: [{tr: 'Geliştirici', en: 'Developer'}],
+    links: [
+      {label: {tr: 'Windows için indir', en: 'Download for Windows'}, url: 'https://github.com/bugrahnd/desk-hamlet/releases/latest'},
+      {label: {tr: 'GitHub', en: 'GitHub'}, url: 'https://github.com/bugrahnd/desk-hamlet'},
+    ],
   },
   {
     id: 'visagerer',

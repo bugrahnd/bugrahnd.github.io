@@ -40,7 +40,16 @@ const fit = project.coverFit === 'contain' ? 'contain' : undefined;
     }
 
     {
-      cover && (
+      project.hero && (
+        <figure class="shot lead">
+          <img src={project.hero.src} width={project.hero.w} height={project.hero.h} alt={project.hero.caption[lang]} />
+          <figcaption>{project.hero.caption[lang]}</figcaption>
+        </figure>
+      )
+    }
+
+    {
+      cover && !project.hero && (
         <figure class:list={['cover', {banner}]}>
           <Picture
             src={cover}
@@ -70,6 +79,25 @@ const fit = project.coverFit === 'contain' ? 'contain' : undefined;
         <div><dt>{t('tech')}</dt><dd>{project.tech.join(' · ')}</dd></div>
       </dl>
     </section>
+
+    {
+      project.chapters?.map(c => (
+        <section class="chapter reveal">
+          <h2>{c.title[lang]}</h2>
+          <p>{c.text[lang]}</p>
+          {c.shots.map(s => (
+            <figure class:list={['shot', {strip: s.w / s.h > 3}]}>
+              <span class="frame" tabindex={s.w / s.h > 3 ? 0 : undefined}>
+                <img src={s.src} width={s.w} height={s.h} alt={s.caption[lang]} loading="lazy" decoding="async" />
+              </span>
+              <figcaption>{s.caption[lang]}</figcaption>
+            </figure>
+          ))}
+        </section>
+      ))
+    }
+
+    {project.credit && <p class="credit"><a href={project.credit.url} target="_blank" rel="noopener">{project.credit.text[lang]} ↗</a></p>}
 
     {
       media.length > 0 && (

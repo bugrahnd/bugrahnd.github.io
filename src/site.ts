@@ -18,6 +18,7 @@ export const SHOWCASE = [
   'karting-center-simulator',
   'bet-shop-simulator',
   'tidy-paws',
+  'desk-hamlet',
   'visagerer',
   'cross-the-line',
   'buzzed-busted',
