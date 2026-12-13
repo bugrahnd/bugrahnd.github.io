@@ -50,8 +50,8 @@ export const UI = {
     en: "I'm currently at fourKland, a two-person team. I work with Unity and C#, and I enjoy ambitious projects and learning new technologies.",
   },
   about3: {
-    tr: 'Oyunun yanında Flutter ile mobil uygulamalar geliştiriyorum: afette çevrimdışı haberleşme sağlayan Meshly ve yapay zekâ destekli dil öğrenme uygulaması Lupiego. İstatistik ve Bilgisayar Bilimleri mezunu olarak makine öğrenmesi, veri analizi ve yapay zekâ entegrasyonu üzerine de çalışıyorum.',
-    en: 'Alongside games I build mobile apps with Flutter: Meshly, offline messaging for disaster zones, and Lupiego, an AI-assisted language learning app. With a degree in Statistics and Computer Science, I also work on machine learning, data analysis and AI integration.',
+    tr: 'Oyunun yanında Flutter ile mobil uygulamalar geliştiriyorum. İstatistik ve Bilgisayar Bilimleri mezunu olarak makine öğrenmesi, veri analizi ve yapay zekâ entegrasyonu üzerine de çalışıyorum.',
+    en: 'Alongside games I build mobile apps with Flutter. With a degree in Statistics and Computer Science, I also work on machine learning, data analysis and AI integration.',
   },
   skills: {tr: 'Yetenekler', en: 'Skills'},
   skillList: {tr: 'Unity · C# · Oynanış Programlama · Oyun Tasarımı · Prototipleme · Flutter · Python · Makine Öğrenmesi', en: 'Unity · C# · Gameplay Programming · Game Design · Prototyping · Flutter · Python · Machine Learning'},

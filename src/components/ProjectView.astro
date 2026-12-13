@@ -19,6 +19,8 @@ const media = project.gallery.filter(m => m.type === 'video' || (image(m.src) &&
 const index = PROJECTS.findIndex(p => p.id === project.id);
 const next = PROJECTS[(index + 1) % PROJECTS.length];
 const fit = project.coverFit === 'contain' ? 'contain' : undefined;
+// with an odd number of screenshots the first one takes the whole row
+const lead = project.screens && media.length % 2 === 1;
 ---
 
 <Layout lang={lang} title={`${project.title} — Buğrahan Deveci`} description={project.summary[lang]} route={`work/${project.id}/`}>
@@ -103,7 +105,7 @@ const fit = project.coverFit === 'contain' ? 'contain' : undefined;
       media.length > 0 && (
         <section style="padding-top:0">
           <h2>{t('media')}</h2>
-          <div class="gallery">
+          <div class:list={['gallery', {screens: project.screens}]}>
             {media.map((m, i) => (
               <figure class="reveal">
                 {m.type === 'video' ? (
@@ -123,8 +125,8 @@ const fit = project.coverFit === 'contain' ? 'contain' : undefined;
                     alt={`${project.title} — ${t('screenshot')} ${i + 1}`}
                     formats={['avif']}
         fallbackFormat="webp"
-                    widths={[360, 640, 960]}
-                    sizes="(max-width: 640px) 100vw, 580px"
+                    widths={lead && i === 0 ? [640, 960, 1280, 1600] : [360, 640, 960]}
+                    sizes={lead && i === 0 ? '(max-width: 1280px) 100vw, 1170px' : '(max-width: 640px) 100vw, 580px'}
                     loading="lazy"
                     class={fit}
                   />

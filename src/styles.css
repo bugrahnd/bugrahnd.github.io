@@ -41,7 +41,6 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .top nav .lang { font-weight: 600; color: var(--muted); }
 
 .brand img { display: block; width: auto; height: 17px; }
-.about .apps { display: flex; flex-wrap: wrap; gap: 22px; }
 
 /* illustrated project chapters; pictures keep their own shape */
 .shot { margin: 18px 0 0; }
@@ -202,6 +201,8 @@ footer { padding-block: 22px 36px; color: var(--muted); font-size: .82rem; }
 .gallery img, .gallery video { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .gallery img.contain, .gallery video { object-fit: contain; }
 .gallery video { background: #000; }
+.gallery.screens img { aspect-ratio: auto; height: 100%; }
+.gallery.screens figure:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 
 /* ── Motion: CSS only, scroll driven where supported ── */
 @media (prefers-reduced-motion: no-preference) {

@@ -39,6 +39,8 @@ export interface Project {
   /** How the cover sits in its box. Logos and phone mockups read better contained. */
   coverFit?: 'cover' | 'contain' | 'banner';
   gallery: Media[];
+  /** Game screenshots: shown uncropped, so the HUD in the corners survives. */
+  screens?: boolean;
   /** Wide picture at the top of the page, instead of the cover. */
   hero?: Shot;
   /** Illustrated chapters, like a README. */
@@ -110,13 +112,14 @@ export const PROJECTS: Project[] = [
     ],
     cover: '/assets/images/betshop/header.jpg',
     coverFit: 'banner',
+    screens: true,
     gallery: [
-      img('betshop/capsule.jpg'),
+      img('betshop/crowd.jpg'),
+      img('betshop/register.jpg'),
+      img('betshop/tablet.jpg'),
+      img('betshop/decoration.jpg'),
       img('betshop/ss1.jpg'),
-      vid('betshop/clip1.mp4'),
-      vid('betshop/clip2.mp4'),
-      vid('betshop/clip3.mp4'),
-      vid('betshop/clip4.mp4'),
+      img('betshop/capsule.jpg'),
     ],
     tech: ['Unity', 'C#', 'Steamworks'],
     role: [{tr: 'Oyun geliştirici', en: 'Game developer'}],
@@ -142,13 +145,20 @@ export const PROJECTS: Project[] = [
     tagline: {tr: 'Baştan sona tek geliştirici.', en: 'Solo, start to finish.'},
     body: [
       {
-        tr: 'Tidy Paws’ın geliştirmesini baştan sona tek başıma üstlendim ve oyunu yayınladım. Ekran görüntüleri ve ayrıntılı anlatım yakında eklenecek.',
-        en: 'I handled the development of Tidy Paws on my own from start to finish and released it. Screenshots and a full write-up are coming soon.',
+        tr: 'Tidy Paws’ın geliştirmesini baştan sona tek başıma üstlendim ve oyunu yayınladım. Kedilerle dolu bir mahalle, onları taşıyacak bir minibüs, geceye dönen günler ve arada bir mini golf sahası.',
+        en: 'I handled the development of Tidy Paws on my own from start to finish and released it: a neighbourhood full of cats, a van to carry them, days that turn into night and a mini golf course in between.',
       },
     ],
     cover: '/assets/images/tidypaws/header.png',
     coverFit: 'banner',
-    gallery: [],
+    screens: true,
+    gallery: [
+      img('tidypaws/street.jpg'),
+      img('tidypaws/house.jpg'),
+      img('tidypaws/night.jpg'),
+      img('tidypaws/golf.jpg'),
+      img('tidypaws/van.jpg'),
+    ],
     tech: ['Unity', 'C#'],
     role: [{tr: 'Oyun geliştirici', en: 'Game developer'}],
     links: [],
