@@ -82,9 +82,12 @@ const lead = project.screens && media.length % 2 === 1;
       </dl>
     </section>
 
+    {project.chapters?.[0]?.date && <h2 class="devlog-title">Devlog</h2>}
+
     {
       project.chapters?.map(c => (
         <section class="chapter reveal">
+          {c.date && <p class="date">{c.date[lang]}</p>}
           <h2>{c.title[lang]}</h2>
           <p>{c.text[lang]}</p>
           {c.shots.map(s => (

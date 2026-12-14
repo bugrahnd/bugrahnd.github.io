@@ -48,6 +48,8 @@ a:hover > .arrow { transform: translate(2px, -2px); }
 .shot figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); }
 .shot .frame { display: block; }
 .chapter > p { max-width: 68ch; }
+.devlog-title { margin-top: 40px; }
+.chapter .date { font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
 .credit { font-size: .82rem; color: var(--muted); margin-top: 28px; }
 @media (max-width: 720px) {
   /* wide village strips stay readable: swipe along them */

@@ -3,6 +3,7 @@
    To add a project: append to PROJECTS. Images live in public/assets/images/<id>/. */
 
 import type {L} from './i18n';
+import {GOKART_DEVLOG} from './devlog-gokart';
 
 export type Category = 'game' | 'app';
 
@@ -44,7 +45,8 @@ export interface Project {
   /** Wide picture at the top of the page, instead of the cover. */
   hero?: Shot;
   /** Illustrated chapters, like a README. */
-  chapters?: {title: L; text: L; shots: Shot[]}[];
+  /** A `date` on the chapters turns them into a devlog. */
+  chapters?: {date?: L; title: L; text: L; shots: Shot[]}[];
   credit?: {text: L; url: string};
   tech: string[];
   role: L[];
@@ -67,20 +69,21 @@ export const PROJECTS: Project[] = [
     studio: {tr: 'Geliştirme aşamasında', en: 'In development'},
     status: {tr: 'Geliştiriliyor', en: 'In development'},
     summary: {
-      tr: 'Kendi karting merkezini kur, araçlarını ayarla ve yarış.',
-      en: 'Build, tune and race in your own karting center.',
+      tr: 'Arkadaşlarınla bir garaj kirala, hurdadan kart topla ve yarışlarda yüksel.',
+      en: 'Rent a garage with friends, build karts out of scrap and race your way up.',
     },
     tagline: {tr: 'Kur. Ayarla. Yarış.', en: 'Build. Tune. Race.'},
     body: [
       {
-        tr: 'Kendi karting merkezini işlettiğin bir simülasyon. Geliştirme sürüyor; ayrıntılar yakında burada olacak.',
-        en: 'A simulation where you run your own karting center. Development is ongoing; more details are coming here soon.',
+        tr: '1–4 kişilik bir co-op kart yarışı kariyeri. Küçük bir kasabada eski bir garaj kiralıyor, hurdalıktan topladığın parçalarla kendi kartını yapıp tamir ediyor ve yerel yarışlardan büyük organizasyonlara yükseliyorsun. Geliştirme sürüyor.',
+        en: 'A co-op kart racing career for one to four players. You rent an old garage in a small town, build and repair your own kart from scrapyard parts and climb from local races to the big events. It is still in development.',
       },
     ],
     cover: '/assets/images/karting/header.jpg',
     coverFit: 'banner',
     gallery: [],
-    tech: ['Unity', 'C#', 'Simulation'],
+    chapters: GOKART_DEVLOG,
+    tech: ['Unity', 'C#', 'Mirror', 'Steam', 'Blender'],
     role: [{tr: 'Oyun geliştirici', en: 'Game developer'}],
     links: [],
   },
