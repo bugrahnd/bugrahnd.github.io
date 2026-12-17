@@ -415,6 +415,31 @@ export const PROJECTS: Project[] = [
     links: [{label: {tr: 'Proje sayfası', en: 'Project page'}, url: 'https://bugrahnd.github.io/LUPIEGO/'}],
   },
   {
+    id: 'billion-hop',
+    title: 'Billion Hop!',
+    category: 'game',
+    year: '2026',
+    studio: {tr: 'BugLia Games', en: 'BugLia Games'},
+    status: {tr: 'Tarayıcıda oyna', en: 'Play in browser'},
+    summary: {
+      tr: 'Basılı tut, bırak, zıpla: atmosferden uzaya, oradan evrenin sonuna bir milyar blok yükselen bir slime oyunu.',
+      en: 'Hold, release, hop: a slime climbing a billion blocks from the atmosphere to space and the edge of the universe.',
+    },
+    tagline: {tr: 'Bir zıplama, bir skor. Hedef bir milyar.', en: 'One hop, one point. The goal is a billion.'},
+    body: [
+      {
+        tr: 'Unity ile geliştirdiğim stilize low poly bir mobil oyun. Basılı tutup şarj ediyor, bırakıp bir sonraki bloğa zıplıyorsun; her bölge kendi gökyüzü, blokları ve müziğiyle geliyor. Kurulum gerektirmeden bu sitede oynayabilirsin.',
+        en: 'A stylized low poly mobile game I built in Unity. Hold to charge, release to hop onto the next block; every zone brings its own sky, blocks and music. It runs right here on this site, no install needed.',
+      },
+    ],
+    cover: '/assets/images/billionhop/cover.jpg',
+    gallery: [],
+    tech: ['Unity', 'C#', 'URP', 'DOTween', 'WebGL'],
+    role: [{tr: 'Tek geliştirici', en: 'Solo developer'}],
+    links: [],
+    playUrl: '/billionhop/index.html',
+  },
+  {
     id: '2048-blast',
     title: '2048 Blast',
     category: 'game',

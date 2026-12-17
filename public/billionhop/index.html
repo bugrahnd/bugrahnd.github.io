@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F6EBDC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Billion Hop!</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #F6EBDC; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+  body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
+  /* Dikey oyun: telefonda tam ekran, geniş ekranda 9:19.5 ortada */
+  #oyun { position: relative; height: 100%; width: min(100vw, calc(100vh * 9 / 19.5)); width: min(100vw, calc(100dvh * 9 / 19.5)); height: 100dvh; box-shadow: 0 0 60px rgba(91,58,38,.18); }
+  @media (max-aspect-ratio: 9/16) { #oyun { width: 100vw; box-shadow: none; } }
+  #unity-canvas { width: 100%; height: 100%; display: block; background: #F6EBDC; outline: none; }
+  #yukleme { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #F6EBDC; color: #3A2418; transition: opacity .4s; }
+  #yukleme img { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 10px 28px rgba(91,58,38,.25); }
+  #yukleme b { font-size: 26px; letter-spacing: -.4px; }
+  #cubuk { width: 160px; height: 6px; border-radius: 3px; background: #E8D8C2; overflow: hidden; }
+  #dolum { width: 0; height: 100%; border-radius: 3px; background: #5B3A26; transition: width .2s; }
+  #uyari { position: absolute; left: 12px; right: 12px; bottom: 12px; display: none; padding: 10px 12px; border-radius: 10px; background: #fff3cd; color: #5b3a26; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="oyun">
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="yukleme"><img src="icon.png" alt=""><b>Billion Hop!</b><div id="cubuk"><div id="dolum"></div></div></div>
+  <div id="uyari"></div>
+</div>
+<script>
+  var canvas = document.querySelector("#unity-canvas");
+  function unityShowBanner(msg, type) {
+    var u = document.querySelector("#uyari");
+    u.textContent = msg; u.style.display = "block";
+    if (type !== "error") setTimeout(function () { u.style.display = "none"; }, 5000);
+  }
+  var buildUrl = "Build";
+  var config = {
+    arguments: [],
+    dataUrl: buildUrl + "/Web.data.unityweb",
+    frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
+    codeUrl: buildUrl + "/Web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "BugLia Games",
+    productName: "Billion Hop!",
+    productVersion: "0.1.0",
+    showBanner: unityShowBanner,
+  };
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  }
+  var script = document.createElement("script");
+  script.src = buildUrl + "/Web.loader.js";
+  script.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      document.querySelector("#dolum").style.width = (100 * p) + "%";
+    }).then(function () {
+      var y = document.querySelector("#yukleme");
+      y.style.opacity = 0;
+      setTimeout(function () { y.remove(); }, 450);
+    }).catch(function (message) { unityShowBanner(message, "error"); });
+  };
+  document.body.appendChild(script);
+</script>
+</body>
+</html>
