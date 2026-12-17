@@ -49,7 +49,7 @@
     showBanner: unityShowBanner,
   };
   if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-    config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5); // telefonda 3x yoğunluk gereksiz yük
   }
   var script = document.createElement("script");
   script.src = buildUrl + "/Web.loader.js";
