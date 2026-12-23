@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
     category: 'game',
     year: '2026',
     studio: {tr: 'fourKland', en: 'fourKland'},
-    status: {tr: "Steam'de", en: 'On Steam'},
+    status: {tr: "Steam'de demo", en: 'Demo on Steam'},
     isCurrent: true,
     summary: {
       tr: 'Mahallenin bahis dükkânını işlettiğin bir simülasyon: kupon bas, para üstü say, maçı müşterilerle birlikte izle.',
@@ -105,8 +105,8 @@ export const PROJECTS: Project[] = [
     },
     body: [
       {
-        tr: "fourKland bünyesinde geliştirdiğimiz, Steam'de yayınlanan bir dükkân işletme simülasyonu. Oyuncu bahis kuponlarını basıyor, para üstünü sayıyor ve maçı müşterileriyle birlikte izliyor. Gol olduğunda bütün dükkân coşuyor, yatan kupon ise sinirli bir müşteriyle kırılan bir televizyon demek.",
-        en: 'A shop management sim built at fourKland and released on Steam. You print bet slips, count out change and watch the match alongside your customers. A goal sets the whole shop off; a losing slip means an angry customer and a smashed TV.',
+        tr: "fourKland bünyesinde geliştirdiğimiz, Steam'de demosu yayınlanan bir dükkân işletme simülasyonu. Oyuncu bahis kuponlarını basıyor, para üstünü sayıyor ve maçı müşterileriyle birlikte izliyor. Gol olduğunda bütün dükkân coşuyor, yatan kupon ise sinirli bir müşteriyle kırılan bir televizyon demek.",
+        en: 'A shop management sim built at fourKland, with a demo released on Steam. You print bet slips, count out change and watch the match alongside your customers. A goal sets the whole shop off; a losing slip means an angry customer and a smashed TV.',
       },
       {
         tr: 'Kazancını dükkânı temizlemeye, dekore etmeye ve büyütmeye harcıyorsun; her yeni maç günü dükkânı biraz daha kalabalık ve biraz daha gürültülü hale getiriyor.',
@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
     role: [{tr: 'Oyun geliştirici', en: 'Game developer'}],
     links: [
       {
-        label: {tr: "Steam'de gör", en: 'View on Steam'},
+        label: {tr: "Demoyu Steam'de gör", en: 'View demo on Steam'},
         url: 'https://store.steampowered.com/app/3854680/Bet_Shop_Simulator/',
       },
     ],
@@ -628,8 +628,8 @@ export const EXPERIENCE: Experience[] = [
     org: 'fourKland',
     isCurrent: true,
     text: {
-      tr: "İki kişilik ekiple Steam'de yayınlanan Bet Shop Simulator'ı geliştirdim; Tidy Paws'ı tek başıma yapıp yayınladım.",
-      en: 'Built Bet Shop Simulator, released on Steam, in a two-person team, and developed and released Tidy Paws solo.',
+      tr: "İki kişilik ekiple Steam'de demosu yayınlanan Bet Shop Simulator'ı geliştirdim; Tidy Paws'ı tek başıma yapıp yayınladım.",
+      en: 'Built Bet Shop Simulator, with a demo released on Steam, in a two-person team, and developed and released Tidy Paws solo.',
     },
     projects: ['bet-shop-simulator', 'tidy-paws'],
   },
